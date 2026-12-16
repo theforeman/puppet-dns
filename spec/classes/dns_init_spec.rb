@@ -70,7 +70,8 @@ describe 'dns' do
       let(:localzonepath) do
         case facts[:os]['family']
         when 'Debian'
-          if facts[:os]['release']['major'] != '13'
+          unless (facts[:os]['name'] == 'Debian' && facts[:os]['release']['major'] == '13') ||
+                 (facts[:os]['name'] == 'Ubuntu' && facts[:os]['release']['major'] == '26.04')
             "#{etc_directory}/zones.rfc1918"
           end
         when 'RedHat'
@@ -81,7 +82,8 @@ describe 'dns' do
       let(:defaultzonepath) do
         case facts[:os]['family']
         when 'Debian'
-          if facts[:os]['release']['major'] != '13'
+          unless (facts[:os]['name'] == 'Debian' && facts[:os]['release']['major'] == '13') ||
+                 (facts[:os]['name'] == 'Ubuntu' && facts[:os]['release']['major'] == '26.04')
             "#{etc_directory}/named.conf.default-zones"
           end
         end
