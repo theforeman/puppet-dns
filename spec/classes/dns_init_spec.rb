@@ -67,13 +67,19 @@ describe 'dns' do
       let(:etc_directory) { facts[:os]['family'] == 'RedHat' ? '/etc' : etc_named_directory }
       let(:rndc_key) { "#{etc_directory}/rndc.key" }
 
+      let(:default_zones_unmanaged) do
+        case facts[:os]['name']
+        when 'Debian'
+          Puppet::Util::Package.versioncmp(facts[:os]['release']['major'], '13') >= 0
+        when 'Ubuntu'
+          Puppet::Util::Package.versioncmp(facts[:os]['release']['major'], '26.04') >= 0
+        end
+      end
+
       let(:localzonepath) do
         case facts[:os]['family']
         when 'Debian'
-          unless (facts[:os]['name'] == 'Debian' && facts[:os]['release']['major'] == '13') ||
-                 (facts[:os]['name'] == 'Ubuntu' && facts[:os]['release']['major'] == '26.04')
-            "#{etc_directory}/zones.rfc1918"
-          end
+          "#{etc_directory}/zones.rfc1918" unless default_zones_unmanaged
         when 'RedHat'
           "#{etc_directory}/named.rfc1912.zones"
         end
@@ -82,10 +88,7 @@ describe 'dns' do
       let(:defaultzonepath) do
         case facts[:os]['family']
         when 'Debian'
-          unless (facts[:os]['name'] == 'Debian' && facts[:os]['release']['major'] == '13') ||
-                 (facts[:os]['name'] == 'Ubuntu' && facts[:os]['release']['major'] == '26.04')
-            "#{etc_directory}/named.conf.default-zones"
-          end
+          "#{etc_directory}/named.conf.default-zones" unless default_zones_unmanaged
         end
       end
 
