@@ -10,10 +10,12 @@ class dns::params {
       $zonefilepath_mode  = '0750'
       $localzonepath      = $facts['os']['name'] ? {
         'Debian' => if versioncmp($facts['os']['release']['major'], '13') >= 0 { 'unmanaged' } else { "${dnsdir}/zones.rfc1918" },
+        'Ubuntu' => if versioncmp($facts['os']['release']['major'], '26.04') >= 0 { 'unmanaged' } else { "${dnsdir}/zones.rfc1918" },
         default  => "${dnsdir}/zones.rfc1918",
       }
       $defaultzonepath    = $facts['os']['name'] ? {
         'Debian' => if versioncmp($facts['os']['release']['major'], '13') >= 0 { 'unmanaged' } else { "${dnsdir}/named.conf.default-zones" },
+        'Ubuntu' => if versioncmp($facts['os']['release']['major'], '26.04') >= 0 { 'unmanaged' } else { "${dnsdir}/named.conf.default-zones" },
         default  => "${dnsdir}/named.conf.default-zones",
       }
       $publicviewpath     = "${dnsdir}/zones.conf"
